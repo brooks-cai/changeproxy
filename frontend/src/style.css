@@ -1,0 +1,68 @@
+/* Author: caizh <brookstscai@gmail.com> */
+
+@import "tailwindcss";
+
+@theme {
+  /* 背景层次：越深越靠后 */
+  --color-bg-base:    #0b0e16;
+  --color-bg-surface: #0f1320;
+  --color-bg-elevated:#161d2e;
+  --color-bg-card:    #1c2438;
+  --color-bg-input:   #141929;
+
+  /* 边框 */
+  --color-border:       #1e2a3e;
+  --color-border-hover: #2a3a56;
+  --color-border-focus: #3b82f6;
+
+  /* 文字层次 */
+  --color-text-primary:   #eef2f7;
+  --color-text-secondary: #8fa3c0;
+  --color-text-muted:     #546a87;
+  --color-text-placeholder: #3d526b;
+
+  /* 强调色 */
+  --color-accent:       #3b82f6;
+  --color-accent-hover: #2563eb;
+  --color-accent-dim:   rgba(59,130,246,0.12);
+  --color-accent-ring:  rgba(59,130,246,0.25);
+
+  /* 语义色 */
+  --color-success:     #22c55e;
+  --color-success-dim: rgba(34,197,94,0.12);
+  --color-danger:      #ef4444;
+  --color-danger-dim:  rgba(239,68,68,0.12);
+
+  /* 工具色 */
+  --color-claude:     #60a5fa;
+  --color-claude-dim: rgba(96,165,250,0.1);
+  --color-codex:      #a78bfa;
+  --color-codex-dim:  rgba(167,139,250,0.1);
+
+  /* 动画 */
+  --animate-fade-in:  fade-in 0.15s ease-out;
+  --animate-slide-up: slide-up 0.2s cubic-bezier(0.16,1,0.3,1);
+
+  @keyframes fade-in  { from{opacity:0}           to{opacity:1} }
+  @keyframes slide-up { from{opacity:0;transform:translateY(12px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+}
+
+*          { box-sizing:border-box; margin:0; padding:0 }
+html,body,#root { height:100vh; overflow:hidden }
+
+body {
+  background: #05070d;
+  color: #eef2f7;
+  font-family: "PingFang SC","Microsoft YaHei UI",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+::-webkit-scrollbar        { width: 4px }
+::-webkit-scrollbar-track  { background: transparent }
+::-webkit-scrollbar-thumb  { background: #1e2a3e; border-radius: 2px }
+::-webkit-scrollbar-thumb:hover { background: #2a3a56 }
+
+input, textarea, select { user-select: text }
