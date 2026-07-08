@@ -12,8 +12,8 @@ interface Props {
 
 type ProfileType = "claude" | "codex";
 
-const DEFAULT_CLAUDE_URL = "https://api.35api.com/sclaude";
-const DEFAULT_CODEX_URL = "https://api.35api.com/sopenai/v1";
+const DEFAULT_CLAUDE_URL = "https://api.seamod.ai/sclaude";
+const DEFAULT_CODEX_URL = "https://api.seamod.ai/sopenai/v1";
 const DEFAULT_CODEX_MODEL = "gpt-5.5";
 const DEFAULT_CODEX_REASONING_EFFORT = "high";
 

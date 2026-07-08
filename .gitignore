@@ -3,3 +3,6 @@ frontend/dist/
 frontend/node_modules/
 node_modules/
 tmp/
+.wails-pkgconfig/javascriptcoregtk-4.0.pc
+.wails-pkgconfig/webkit2gtk-4.0.pc
+.wails-pkgconfig/webkit2gtk-web-extension-4.0.pc

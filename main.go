@@ -19,7 +19,7 @@ func main() {
 
 	// Create application with options
 	err := wails.Run(&options.App{
-		Title:     "35api.com",
+		Title:     "seamod.ai",
 		Width:     1100,
 		Height:    700,
 		MinWidth:  900,

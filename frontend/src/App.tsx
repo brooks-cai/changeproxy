@@ -41,7 +41,7 @@ export default function App() {
   };
 
   const handleOpenSite = () => {
-    BrowserOpenURL("https://35api.com");
+    BrowserOpenURL("https://seamod.ai");
   };
 
   const reload = useCallback(async () => {
@@ -148,7 +148,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleOpenSite}
-            title="打开 https://35api.com"
+            title="打开 https://seamod.ai"
             style={{
               display:"inline-flex", alignItems:"center", gap:12,
               background:"transparent", border:"none", padding:0,
@@ -162,7 +162,7 @@ export default function App() {
               <path d="m21 21-1.5-1.5"/>
             </svg>
           </div>
-          <span style={{ color:"var(--color-text-primary)", fontWeight:600, fontSize:15, letterSpacing:"0.02em" }}>35api.com</span>
+          <span style={{ color:"var(--color-text-primary)", fontWeight:600, fontSize:15, letterSpacing:"0.02em" }}>seamod.ai</span>
           </button>
           {currentCount > 0 && (
             <span style={{
