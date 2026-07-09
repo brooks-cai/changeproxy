@@ -33,7 +33,9 @@ export default function App() {
   const [selected, setSelected] = useState<main.Profile | null>(null);
   const [editing, setEditing]   = useState<main.Profile | null>(null);
   const [toast, setToast]       = useState<ToastState>(null);
-  const [showCodexInstall, setShowCodexInstall] = useState(false);
+  const [showCodexInstallNotice, setShowCodexInstallNotice] = useState(false);
+  const [showCodexInstallModal, setShowCodexInstallModal] = useState(false);
+  const [codexInstalled, setCodexInstalled] = useState<boolean | null>(null);
 
   const showToast = (msg: string, type: "success" | "error" = "success") => {
     setToast({ msg, type });
@@ -52,18 +54,35 @@ export default function App() {
     setSelected(prev => prev ? (safe.find(p => p.name === prev.name) ?? null) : null);
   }, []);
 
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => { void reload(); }, [reload]);
 
   const promptCodexInstall = useCallback(async () => {
+    if (codexInstalled === true) {
+      return true;
+    }
+    if (codexInstalled === false) {
+      setShowCodexInstallNotice(true);
+      return false;
+    }
     try {
       const status = await CheckCodexCLI();
-      if (!status?.installed) {
-        setShowCodexInstall(true);
+      const installed = !!status?.installed;
+      setCodexInstalled(installed);
+      if (!installed) {
+        setShowCodexInstallNotice(true);
+        return false;
       }
+      return true;
     } catch {
-      setShowCodexInstall(true);
+      setCodexInstalled(false);
+      setShowCodexInstallNotice(true);
+      return false;
     }
-  }, []);
+  }, [codexInstalled]);
+
+  useEffect(() => {
+    void promptCodexInstall();
+  }, [promptCodexInstall]);
 
   const handleSelect = async (profile: main.Profile) => {
     setSelected(profile);
@@ -238,7 +257,13 @@ export default function App() {
       </footer>
 
       {editing !== null && <ProfileForm initial={editing} onSave={handleSave} onCancel={() => setEditing(null)} onCodexSelected={promptCodexInstall} />}
-      {showCodexInstall && <CodexInstallModal onClose={() => setShowCodexInstall(false)} />}
+      {showCodexInstallNotice && (
+        <CodexInstallNotice
+          onClose={() => setShowCodexInstallNotice(false)}
+          onOpenInstall={() => setShowCodexInstallModal(true)}
+        />
+      )}
+      {showCodexInstallModal && <CodexInstallModal onClose={() => setShowCodexInstallModal(false)} />}
       {toast && <Toast msg={toast.msg} type={toast.type} />}
     </div>
     </div>
@@ -263,6 +288,48 @@ function EmptyHint({ onAdd }: { onAdd: () => void }) {
       }}>
         + 新增配置
       </button>
+    </div>
+  );
+}
+
+function CodexInstallNotice({ onClose, onOpenInstall }: { onClose: () => void; onOpenInstall: () => void }) {
+  return (
+    <div style={{
+      position:"fixed", top:76, right:18, width:360, zIndex:40,
+      background:"var(--color-bg-elevated)", border:"1px solid var(--color-border)",
+      borderRadius:14, boxShadow:"0 18px 48px rgba(0,0,0,0.28)", overflow:"hidden",
+    }}>
+      <div style={{ display:"flex", alignItems:"flex-start", gap:12, padding:"16px 16px 14px" }}>
+        <div style={{ width:30, height:30, borderRadius:10, background:"var(--color-codex-dim)", border:"1px solid rgba(167,139,250,0.25)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-codex)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div style={{ flex:1, minWidth:0 }}>
+          <div style={{ color:"var(--color-text-primary)", fontSize:13, fontWeight:600, marginBottom:4 }}>未检测到 Codex</div>
+          <div style={{ color:"var(--color-text-secondary)", fontSize:12, lineHeight:1.6 }}>
+            这是安装提醒，不会影响你继续查看、编辑或切换配置。
+          </div>
+        </div>
+        <button onClick={onClose} style={{
+          width:28, height:28, borderRadius:8, border:"1px solid var(--color-border)",
+          background:"transparent", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center",
+          color:"var(--color-text-muted)", fontSize:16, lineHeight:1, flexShrink:0,
+        }}>×</button>
+      </div>
+      <div style={{ display:"flex", justifyContent:"flex-end", gap:10, padding:"0 16px 16px" }}>
+        <button onClick={onClose} style={{
+          padding:"8px 14px", borderRadius:10, fontSize:12,
+          border:"1px solid var(--color-border)", background:"transparent",
+          color:"var(--color-text-secondary)", cursor:"pointer",
+        }}>
+          稍后再说
+        </button>
+        <button onClick={onOpenInstall} style={{
+          padding:"8px 14px", borderRadius:10, fontSize:12, fontWeight:500,
+          background:"var(--color-accent)", color:"#fff", border:"none", cursor:"pointer",
+        }}>
+          查看安装
+        </button>
+      </div>
     </div>
   );
 }
